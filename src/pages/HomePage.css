@@ -1,0 +1,61 @@
+.home-page {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  font-family: sans-serif;
+}
+
+.home-page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.home-page-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.home-page-subtitle {
+  margin: 0;
+  color: #666;
+  font-size: 1rem;
+}
+
+.home-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.home-nav-link {
+  display: block;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-nav-link:hover {
+  border-color: var(--accent, #007bff);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.home-nav-link-title {
+  display: block;
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.home-nav-link-desc {
+  display: block;
+  font-size: 0.875rem;
+  color: #666;
+}
