@@ -1,10 +1,14 @@
 import './UserPage.css'
+import { Link } from 'react-router'
 
 export function UserPage() {
   return (
     <div className="user-page-container">
       <div className="user-page-header">
-        <h1>My Profile</h1>
+        <div className="page-header-start">
+          <Link to="/home" className="home-link">Home</Link>
+          <h1>My Profile</h1>
+        </div>
         <button className="edit-button">Edit Details</button>
       </div>
 

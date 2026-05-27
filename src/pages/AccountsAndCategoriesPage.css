@@ -3,6 +3,12 @@
   font-family: sans-serif;
 }
 
+.accounts-home-link {
+  display: block;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
 .section-container {
   margin-bottom: 3rem;
 }
@@ -22,14 +28,21 @@
 }
 
 .create-button {
-  padding: 0.4rem 0.9rem;
-  font-size: 0.9rem;
+  padding: 0.2rem 0.35rem;
+  font-size: 1.0rem;
+  line-height: 1.2;
   cursor: pointer;
   background-color: var(--accent, #007bff);
   color: white;
   border: none;
   border-radius: 4px;
   font-weight: 500;
+  width: 400px;
+  height: 50px;
+  margin-left: 10px;
+  margin-right: 100px;
+  margin-top: 30px;
+  display: block;
 }
 
 .data-table {

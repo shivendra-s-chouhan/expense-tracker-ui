@@ -1,4 +1,5 @@
 import './AccountsAndCategoriesPage.css';
+import { Link } from 'react-router';
 import { useEffect } from 'react'; 
 import { useSharedData } from '../components/DataContext';
 
@@ -27,6 +28,7 @@ export function AccountsAndCategoriesPage() {
   if(loading || !accounts || !categories) return <p>Loanding...</p>;
   return (
     <div className="accounts-categories-container">
+      <Link to="/home" className="home-link accounts-home-link">Home</Link>
       <section className="section-container">
         <div className="section-header">
           <h1>Accounts</h1>

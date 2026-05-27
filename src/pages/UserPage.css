@@ -5,6 +5,10 @@
   font-family: sans-serif;
 }
 
+.page-header-start {
+  text-align: left;
+}
+
 .user-page-header {
   display: flex;
   justify-content: space-between;
