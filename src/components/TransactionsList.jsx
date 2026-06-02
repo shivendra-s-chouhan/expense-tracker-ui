@@ -11,8 +11,8 @@ export function TransactionList({transactions}) {
               <th>Date</th>
               <th>Type</th>
               <th>Description</th>
-              <th>Category_Id</th>
-              <th>Account_Id</th>
+              <th>Category</th>
+              <th>Account</th>
               <th>Amount</th>
             </tr>
           </thead>
@@ -22,8 +22,8 @@ export function TransactionList({transactions}) {
                 <td>{transaction.date}</td>
                 <td>{transaction.type}</td>
                 <td>{transaction.description}</td>
-                <td>{transaction.categoryId}</td>
-                <td>{transaction.accountId}</td>
+                <td>{transaction.categoryName}</td>
+                <td>{transaction.accountName}</td>
                 <td>{transaction.amount}</td>
               </tr>
             ))}
