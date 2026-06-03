@@ -4,10 +4,12 @@ import { useState, useEffect } from 'react';
 import { PopupTransactionForm } from '../components/PopupTransactionForm';
 import { TransactionList } from '../components/TransactionsList';
 import { useTransaactions } from '../hooks/useTransactions';
+import axios from 'axios';
 
 export function TransactionsPage() {
   const {transactions, getTransactionsData} = useTransaactions();
   const [isOpen, setIsOpen] = useState(false);
+  // const [editingTransaction, setEditingTransaction] = useState(null); 
 
   const openPopup = () => setIsOpen(true);
   const closePopup = () => setIsOpen(false);    
@@ -15,6 +17,23 @@ export function TransactionsPage() {
   useEffect(() => {
     getTransactionsData();
   }, [getTransactionsData]);
+
+  const deleteTransaction = async (id) => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this transaction"); 
+    if(!confirmDelete) return; 
+
+    try{
+      await axios.delete(`http://localhost:8085/api/transactions/${id}`);
+
+      alert("Transaction deleted successfully!"); 
+      getTransactionsData(); 
+    } catch (error) {
+      console.error("Failed to delete transaction: ", error);
+      alert("Error deleting transaction."); 
+    }
+  };
+
+
 
   return (
     <div className="transactions-container">
@@ -32,7 +51,7 @@ export function TransactionsPage() {
           
         </PopupTransactionForm>
       )}
-      <TransactionList transactions = {transactions} /> 
+      <TransactionList transactions = {transactions} onDelete = {deleteTransaction} /> 
     </div>
   );
 }

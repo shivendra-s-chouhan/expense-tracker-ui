@@ -1,6 +1,6 @@
 import '../pages/TransactionsPage.css'
 
-export function TransactionList({transactions}) {
+export function TransactionList({transactions, onDelete}) {
 
   console.log("in txn list")
   return (
@@ -10,21 +10,30 @@ export function TransactionList({transactions}) {
             <tr>
               <th>Date</th>
               <th>Type</th>
-              <th>Description</th>
               <th>Category</th>
               <th>Account</th>
               <th>Amount</th>
+              <th>Description</th>
             </tr>
           </thead>
           <tbody>
             {transactions?.map((transaction, index) => (
-              <tr key={index}>
+              <tr key={transaction.transaction_id || index}>
                 <td>{transaction.date}</td>
                 <td>{transaction.type}</td>
-                <td>{transaction.description}</td>
                 <td>{transaction.categoryName}</td>
                 <td>{transaction.accountName}</td>
                 <td>{transaction.amount}</td>
+                <td>{transaction.description}</td>
+
+                <td>
+                  <button
+                    className='delete-btn'
+                    onClick={() => onDelete(transaction.transaction_id)}
+                  >
+                    Delete
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
