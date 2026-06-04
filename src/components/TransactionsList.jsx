@@ -1,6 +1,6 @@
 import '../pages/TransactionsPage.css'
 
-export function TransactionList({transactions, onDelete}) {
+export function TransactionList({transactions, onDelete, onEdit}) {
 
   console.log("in txn list")
   return (
@@ -25,6 +25,15 @@ export function TransactionList({transactions, onDelete}) {
                 <td>{transaction.accountName}</td>
                 <td>{transaction.amount}</td>
                 <td>{transaction.description}</td>
+
+                <td>
+                  <button
+                    className='edit-btn'
+                    onClick={() => {onEdit(transaction)}}
+                  >
+                    Edit
+                  </button>
+                </td>
 
                 <td>
                   <button

@@ -9,7 +9,7 @@ import axios from 'axios';
 export function TransactionsPage() {
   const {transactions, getTransactionsData} = useTransaactions();
   const [isOpen, setIsOpen] = useState(false);
-  // const [editingTransaction, setEditingTransaction] = useState(null); 
+  const [editingTransaction, setEditingTransaction] = useState(null); 
 
   const openPopup = () => setIsOpen(true);
   const closePopup = () => setIsOpen(false);    
@@ -33,7 +33,15 @@ export function TransactionsPage() {
     }
   };
 
+  const handleEditClick = (transaction) => {
+    setEditingTransaction(transaction); 
+    openPopup(); 
+  }
 
+  const handleCreateNewClick = () => {
+    setEditingTransaction(null); 
+    openPopup(); 
+  }
 
   return (
     <div className="transactions-container">
@@ -42,16 +50,16 @@ export function TransactionsPage() {
           <Link to="/home" className="home-link">Home</Link>
           <h1>Transactions</h1>
         </div>
-        <button className="create-button" onClick = {openPopup}>Create</button>
+        <button className="create-button" onClick = {handleCreateNewClick}>Create</button>
       </div>
 
 
       {isOpen && (
-        <PopupTransactionForm onClose={closePopup} onTransactionAdded={getTransactionsData}>
+        <PopupTransactionForm onClose={closePopup} onTransactionAdded={getTransactionsData} editData={editingTransaction}>
           
         </PopupTransactionForm>
       )}
-      <TransactionList transactions = {transactions} onDelete = {deleteTransaction} /> 
+      <TransactionList transactions = {transactions} onDelete = {deleteTransaction} onEdit={handleEditClick} /> 
     </div>
   );
 }

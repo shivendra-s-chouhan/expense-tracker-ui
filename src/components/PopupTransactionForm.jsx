@@ -1,15 +1,18 @@
 import '../pages/TransactionsPage.css';
 import axios from 'axios';
 import { useState } from 'react';
-export function PopupTransactionForm({onClose, onTransactionAdded}) {
+export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
+
+  const isEditing = editData; 
+
   const [formData, setFormData] = useState({
-      id: '',
-      userId: '1',
-      amount: '', 
-      type: '',
-      accountId: '', 
-      categoryId: '',
-      date: ''
+      id: editData?.transaction_id || '',
+      userId: editData?.userId || '1',
+      amount: editData?.amount || '', 
+      type: editData?.type || '',
+      accountId: editData?.accountId || '', 
+      categoryId: editData?.categoryId || '',
+      date: editData?.date || ''
     });
 
   const handleInputChange = (e) => {
@@ -26,7 +29,8 @@ export function PopupTransactionForm({onClose, onTransactionAdded}) {
     e.preventDefault(); 
     // Build payload here to capture latest formData and coerce numeric fields
     const payload = {
-      // id may be set by server; omit or send if you need a client-side id
+      // id will be set by server if creating a transaction
+      id : editData?.transaction_id || null,
       date: formData.date || null,
       accountId: formData.accountId ? parseInt(formData.accountId, 10) : null,
       categoryId: formData.categoryId ? parseInt(formData.categoryId, 10) : null,
@@ -36,17 +40,28 @@ export function PopupTransactionForm({onClose, onTransactionAdded}) {
     };
 
     try {
-      console.log('payload is', payload);
-      const response = await axios.post('http://localhost:8085/api/transactions', payload, {
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-      const data = response.data; 
-      alert('Transaction saved successfully!');
-      onTransactionAdded(); 
-      onClose();
-      console.log('Server Response:', data); 
+      let response; 
+      if(isEditing){
+        console.log('editing existing txn')
+        response = await axios.put(`http://localhost:8085/api/transactions/${editData.transaction_id}`, payload);
+        alert('Transaction saved successfully!');
+        onTransactionAdded(); 
+        onClose();
+      } else {
+        console.log('creating new txn');
+        console.log('payload is', payload);
+        response = await axios.post('http://localhost:8085/api/transactions', payload, {
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+        const data = response.data; 
+        alert('Transaction saved successfully!');
+        onTransactionAdded(); 
+        onClose();
+        console.log('Server Response:', data); 
+      }
+      
     } catch (error){
       console.error('Submission failed:', error?.response || error);
       alert('Failed to save transaction');
@@ -66,7 +81,7 @@ export function PopupTransactionForm({onClose, onTransactionAdded}) {
           }}
         >
           <div className="popup-box">
-            <h2>Add New Transaction</h2>
+            <h2>{isEditing ? 'Edit Transaction' : 'Add New Transaction'}</h2>
             {/* Form */}
             <form onSubmit={handleSubmit} className="transaction-form">
 
@@ -150,7 +165,7 @@ export function PopupTransactionForm({onClose, onTransactionAdded}) {
                   Cancel
                 </button>
                 <button type="submit" className="submit-btn">
-                  Submit
+                  {isEditing ? 'Update' : 'Submit'}
                 </button>
               </div>
 
