@@ -1,6 +1,8 @@
 import '../pages/TransactionsPage.css';
 import axios from 'axios';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSharedData } from '../components/DataContext';
+
 export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
 
   const isEditing = editData; 
@@ -14,6 +16,12 @@ export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
       categoryId: editData?.categoryId || '',
       date: editData?.date || ''
     });
+  const {accounts, categories, fetchAccounts, fetchCategories, loading} = useSharedData(); 
+
+  useEffect(() => {
+      fetchAccounts(); 
+      fetchCategories(); 
+    },[]);
 
   const handleInputChange = (e) => {
     const {name, value} = e.target; 
@@ -67,6 +75,8 @@ export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
       alert('Failed to save transaction');
     }
   }
+
+  if(loading || !accounts || !categories) return <p className="popup-overlay" >Loanding...</p>;
   return (
     <>
     {(
@@ -76,7 +86,7 @@ export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
           
           if (e.target === e.currentTarget) {
             console.log(`clicked on overlay, ${onClose}` )
-            onClose(); // Or whatever your close function prop is named
+            onClose(); 
             }
           }}
         >
@@ -123,6 +133,9 @@ export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
                   <option value="">-- Select Type --</option>
                   <option value="INCOME">Income</option>
                   <option value="EXPENSE">Expense</option>
+                  <option value="SAVINGS_FD">SAVINGS_FD</option>
+                  <option value="SAVINGS_RD">SAVINGS_RD</option>
+                  <option value="SAVINGS_STOCKS">SAVINGS_STOCKS</option>
                 </select>
               </div>
 
@@ -137,8 +150,11 @@ export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
                   required
                 > 
                   <option value="">-- Select Account --</option>
-                  <option value="4">Savings</option>
-                  <option value="5">Entertainment</option>
+                  {accounts?.map((account) => (
+                    <option key={account.id} value={account.id}>
+                      {account.name}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -152,10 +168,11 @@ export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
                   required
                 >
                   <option value="">-- Select Category --</option>
-                  <option value="1">Food & Dining</option>
-                  <option value="2">Rent & Housing</option>
-                  <option value="3">Entertainment</option>
-                  <option value="4">Utilities</option>
+                  {categories?.map((category) => (
+                    <option key={category.id} value={category.id}>
+                      {category.name}
+                    </option>
+                  ))}
                 </select>
               </div>
 

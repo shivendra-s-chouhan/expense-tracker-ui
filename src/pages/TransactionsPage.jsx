@@ -14,7 +14,7 @@ export function TransactionsPage() {
   const openPopup = () => setIsOpen(true);
   const closePopup = () => setIsOpen(false);    
 
-  useEffect(() => {
+  useEffect(() => { 
     getTransactionsData();
   }, [getTransactionsData]);
 
