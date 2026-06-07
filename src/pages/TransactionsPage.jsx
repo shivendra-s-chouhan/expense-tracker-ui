@@ -2,7 +2,7 @@ import './TransactionsPage.css'
 import { Link } from 'react-router'
 import { useState, useEffect } from 'react';
 import { PopupTransactionForm } from '../components/PopupTransactionForm';
-import { TransactionList } from '../components/TransactionsList';
+import { TransactionList } from '../components/TransactionList';
 import { useTransaactions } from '../hooks/useTransactions';
 import axios from 'axios';
 
