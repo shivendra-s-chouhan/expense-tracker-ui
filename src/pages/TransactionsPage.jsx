@@ -1,5 +1,5 @@
 import './TransactionsPage.css'
-import { Link } from 'react-router'
+import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react';
 import { PopupTransactionForm } from '../components/PopupTransactionForm';
 import { TransactionList } from '../components/TransactionList';
@@ -50,7 +50,7 @@ export function TransactionsPage() {
           <Link to="/home" className="home-link">Home</Link>
           <h1>Transactions</h1>
         </div>
-        <button className="create-button" onClick = {handleCreateNewClick}>Create</button>
+        <button className="create-button" data-testid='create-button' onClick = {handleCreateNewClick}>Create</button>
       </div>
 
 
