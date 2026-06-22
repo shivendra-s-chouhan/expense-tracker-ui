@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { PopupTransactionForm } from '../components/PopupTransactionForm';
 import { TransactionList } from '../components/TransactionList';
 import { useTransaactions } from '../hooks/useTransactions';
-import axios from 'axios';
+import { privateApi } from '../api/axiosConfig';
 
 export function TransactionsPage() {
   const {transactions, getTransactionsData} = useTransaactions();
@@ -23,7 +23,7 @@ export function TransactionsPage() {
     if(!confirmDelete) return; 
 
     try{
-      await axios.delete(`http://localhost:8085/api/transactions/${id}`);
+      await privateApi.delete(`http://localhost:8085/api/transactions/${id}`);
 
       alert("Transaction deleted successfully!"); 
       getTransactionsData(); 

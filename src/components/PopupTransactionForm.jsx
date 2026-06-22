@@ -1,7 +1,7 @@
 import '../pages/TransactionsPage.css';
-import axios from 'axios';
+import { privateApi } from '../api/axiosConfig';
 import { useState, useEffect } from 'react';
-import { useSharedData } from '../components/DataContext';
+import { useSharedData } from '../hooks/DataContext';
 
 export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
 
@@ -51,14 +51,14 @@ export function PopupTransactionForm({onClose, onTransactionAdded, editData}) {
       let response; 
       if(isEditing){
         console.log('editing existing txn')
-        response = await axios.put(`http://localhost:8085/api/transactions/${editData.transaction_id}`, payload);
+        response = await privateApi.put(`http://localhost:8085/api/transactions/${editData.transaction_id}`, payload);
         alert('Transaction saved successfully!');
         onTransactionAdded(); 
         onClose();
       } else {
         console.log('creating new txn');
         console.log('payload is', payload);
-        response = await axios.post('http://localhost:8085/api/transactions', payload, {
+        response = await privateApi.post('http://localhost:8085/api/transactions', payload, {
           headers: {
             'Content-Type': 'application/json'
           }

@@ -1,11 +1,11 @@
-import axios from 'axios';
 import { useState, useCallback } from 'react';
+import { privateApi } from '../api/axiosConfig';
 
 export function useTransaactions(){
   const [transactions,setTransactions] = useState([]);
   const getTransactionsData = useCallback (async () => {
     try{
-      const response = await axios.get('http://localhost:8085/api/transactions/?userId=1');
+      const response = await privateApi.get('http://localhost:8085/api/transactions/');
       console.log(response.data);
       setTransactions(response.data);
     } catch(error){

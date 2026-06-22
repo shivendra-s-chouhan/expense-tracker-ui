@@ -7,20 +7,24 @@ import { UserPage } from './pages/UserPage'
 import { AccountsAndCategoriesPage } from './pages/AccountsAndCategoriesPage'
 import './App.css'
 import { DataProvider } from './components/DataProvider'
+import { AuthProvider } from './components/AuthProvider'
 
 function App() {
-  
+
   return (
-    <DataProvider> 
-      <Routes>  
-        <Route index element = {<LoginPage />} />
-        <Route path="home" element= {<HomePage />} />
-        <Route path="transactions" element={<TransactionsPage />} />
-        <Route path="user" element={<UserPage />} /> 
-        <Route path="accountsandcategories" element={<AccountsAndCategoriesPage />} /> 
-      </Routes>
-    </DataProvider>
-    
+    <AuthProvider>
+      <DataProvider>
+        <Routes>
+          <Route index element={<LoginPage />} />
+          <Route path="home" element={<HomePage />} />
+          <Route path="transactions" element={<TransactionsPage />} />
+          <Route path="user" element={<UserPage />} />
+          <Route path="accountsandcategories" element={<AccountsAndCategoriesPage />} />
+        </Routes>
+      </DataProvider>
+    </AuthProvider>
+
+
   )
 }
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'; 
-import { DataContext } from './DataContext';
-import axios from 'axios'; 
+import { DataContext } from '../hooks/DataContext';
+import { privateApi } from '../api/axiosConfig'; 
 
 
 export function DataProvider({ children }) {
@@ -11,7 +11,7 @@ export function DataProvider({ children }) {
   const fetchAccounts = async () => {
     if(accounts) return; 
     setLoading(true); 
-    const response = await axios.get('http://localhost:8085/api/accounts/?userId=1');
+    const response = await privateApi.get('http://localhost:8085/api/accounts/');
     setAccounts(response.data); 
     setLoading(false);
   };
@@ -19,7 +19,7 @@ export function DataProvider({ children }) {
   const fetchCategories = async () => {
     if(categories) return; 
     setLoading(true); 
-    const response = await axios.get('http://localhost:8085/api/categories/?userId=1');
+    const response = await privateApi.get('http://localhost:8085/api/categories/');
     setCategories(response.data); 
     setLoading(false);
   };

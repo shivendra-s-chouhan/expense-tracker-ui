@@ -1,7 +1,7 @@
 import './AccountsAndCategoriesPage.css';
 import { Link } from 'react-router';
 import { useEffect } from 'react'; 
-import { useSharedData } from '../components/DataContext';
+import { useSharedData } from '../hooks/DataContext';
 
 /*
 const sampleData = {
