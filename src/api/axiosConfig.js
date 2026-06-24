@@ -28,7 +28,7 @@ privateApi.interceptors.response.use(
       console.warn("Session expired or unauthorized. Logging out...");
       localStorage.removeItem('token'); 
       localStorage.removeItem('email'); 
-      window.location.href = '/login';
+      window.location.href = '/';
     }
   }
 );

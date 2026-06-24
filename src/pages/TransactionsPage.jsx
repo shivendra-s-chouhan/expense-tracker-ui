@@ -5,6 +5,7 @@ import { PopupTransactionForm } from '../components/PopupTransactionForm';
 import { TransactionList } from '../components/TransactionList';
 import { useTransaactions } from '../hooks/useTransactions';
 import { privateApi } from '../api/axiosConfig';
+import { Navbar } from '../components/Navbar';
 
 export function TransactionsPage() {
   const {transactions, getTransactionsData} = useTransaactions();
@@ -48,6 +49,7 @@ export function TransactionsPage() {
       <div className="transactions-header">
         <div className="page-header-start">
           <Link to="/home" className="home-link">Home</Link>
+          <Navbar></Navbar>
           <h1>Transactions</h1>
         </div>
         <button className="create-button" data-testid='create-button' onClick = {handleCreateNewClick}>Create</button>

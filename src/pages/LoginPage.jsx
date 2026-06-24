@@ -23,11 +23,11 @@ export function LoginPage() {
       const response = await publicApi.post('/api/auth/login', credentials); 
       
       if (response.status === 200){
-        const { token, email } = response.data; 
+        const { token, emailId } = response.data; 
 
-        loginUser(token , email); 
+        loginUser(token , emailId); 
 
-        alert(`Welcome back, ${email}!`); 
+        alert(`Welcome back, ${emailId}!`); 
         window.location.href = '/home';
       }
     } catch (err){

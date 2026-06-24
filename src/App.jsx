@@ -18,7 +18,7 @@ function App() {
           <Route index element={<LoginPage />} />
           <Route path="home" element={<HomePage />} />
           <Route path="transactions" element={<TransactionsPage />} />
-          <Route path="user" element={<UserPage />} />
+          <Route path="profile" element={<UserPage />} />
           <Route path="accountsandcategories" element={<AccountsAndCategoriesPage />} />
         </Routes>
       </DataProvider>

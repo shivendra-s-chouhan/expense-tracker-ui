@@ -6,7 +6,6 @@ export function useTransaactions(){
   const getTransactionsData = useCallback (async () => {
     try{
       const response = await privateApi.get('http://localhost:8085/api/transactions/');
-      console.log(response.data);
       setTransactions(response.data);
     } catch(error){
       console.error("Error fetching transactions:",error);
