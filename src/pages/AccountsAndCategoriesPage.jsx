@@ -2,20 +2,7 @@ import './AccountsAndCategoriesPage.css';
 import { Link } from 'react-router';
 import { useEffect } from 'react'; 
 import { useSharedData } from '../hooks/DataContext';
-
-/*
-const sampleData = {
-  accounts: [
-    { name: 'Checking', balance: 1234.56 },
-    { name: 'Savings', balance: 7890.12 },
-  ],
-  categories: [
-    { name: 'Groceries' },
-    { name: 'Utilities' },
-    { name: 'Entertainment' },
-  ],
-};
-*/
+import { Navbar } from '../components/Navbar';
 
 export function AccountsAndCategoriesPage() {
 
@@ -29,6 +16,7 @@ export function AccountsAndCategoriesPage() {
   return (
     <div className="accounts-categories-container">
       <Link to="/home" className="home-link accounts-home-link">Home</Link>
+      <Navbar></Navbar>
       <section className="section-container">
         <div className="section-header">
           <h1>Accounts</h1>

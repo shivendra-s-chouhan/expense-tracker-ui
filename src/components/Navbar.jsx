@@ -7,6 +7,9 @@ export function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   if (!userProfile) return <nav className="navbar"> Loading App..</nav>;
+
+  const displayName = userProfile.username || userProfile.name || userProfile.email || 'Account';
+
   return (
     <nav className="navbar">
       <div className="navbar-menu">
@@ -14,7 +17,7 @@ export function Navbar() {
           className="navbar-trigger"
           onClick={() => setDropdownOpen(!dropdownOpen)}
         >
-          {userProfile.username}
+          {displayName}
         </button>
         {dropdownOpen && (
           <div className="navbar-dropdown">

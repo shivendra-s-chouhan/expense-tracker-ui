@@ -20,7 +20,7 @@
   border-radius: 999px;
   border: 1px solid var(--border);
   background: transparent;
-  color: var(--text-h);
+  color: #111111;
   cursor: pointer;
   transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -56,7 +56,7 @@
   text-align: left;
   text-decoration: none;
   background: transparent;
-  color: var(--text-h);
+  color: #111111;
   cursor: pointer;
 }
 
