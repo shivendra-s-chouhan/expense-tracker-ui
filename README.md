@@ -1,16 +1,51 @@
-# React + Vite
+# Expense Tracker UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite frontend for managing users, accounts, categories, and transactions in an expense tracker application.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository contains the UI layer of an expense tracker app built with React and Vite. It provides:
 
-## React Compiler
+- User authentication and session management
+- Transaction listing, creation, and deletion
+- Account and category management pages
+- Responsive transaction table views
+- Popup forms for creating new transactions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Backend integration
 
-## Expanding the ESLint configuration
+This frontend is designed to work with a separate Expense Tracker backend service. It expects the backend API to run locally on `http://localhost:8085` and to provide endpoints for authentication, transactions, accounts, and categories.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The app uses `src/api/axiosConfig.js` to create `publicApi` and `privateApi` Axios clients against that backend. Authenticated requests automatically add a bearer token from `localStorage`.
+
+If the backend URL or endpoints change, update `src/api/axiosConfig.js` and the page components accordingly.
+
+## Getting started
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Start the development server
+
+```bash
+npm run dev
+```
+
+3. Open the app in your browser at the address shown by Vite.
+
+## Project structure
+
+- `src/`: application source code
+- `src/api/axiosConfig.js`: Axios clients and auth interceptors
+- `src/components/`: shared UI components and providers
+- `src/pages/`: page views for transactions, accounts, categories, login, and user profile
+- `public/`: static assets
+
+## Notes
+
+- Do not commit `node_modules/` or build output folders.
+- Ensure the backend service is running before using the frontend.
+- If the backend runs on a different host or port, update the API base URL in `src/api/axiosConfig.js`.
